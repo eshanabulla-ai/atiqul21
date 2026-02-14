@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      # Persist DB and Session data using Docker volumes
+      - whatsapp_data:/app/server/prisma
+      - whatsapp_session:/app/server/.wwebjs_auth
+    environment:
+      - DATABASE_URL=file:./dev.db
+      - JWT_SECRET=change_me_in_production
+      - PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
+      - PUPPETEER_SKIP_DOWNLOAD=true
+    restart: unless-stopped
+
+volumes:
+  whatsapp_data:
+  whatsapp_session:
